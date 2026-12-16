@@ -97,7 +97,8 @@
     .route-fam.L{color:#A84862}.route-fam.M{color:#2E5C8A}
     .route-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #F1F2F6}
     .route-row:last-child{border-bottom:none}
-    .route-dates{width:92px;flex-shrink:0;font-size:10.5px;font-weight:600;color:#7A869E;letter-spacing:.3px;text-transform:uppercase}
+    .route-dates{width:112px;white-space:nowrap;flex-shrink:0;font-size:10.5px;font-weight:600;color:#7A869E;letter-spacing:.3px;text-transform:uppercase}
+    .route-nights{display:block;font-size:11px;font-weight:400;color:#55607A;text-transform:none;letter-spacing:0;margin-top:1px}
     .route-city{font-size:13.5px;font-weight:600;color:#141B2D}
     .route-hotel{font-size:11px;color:#55607A}
 
@@ -458,7 +459,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v2</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v3</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -550,7 +551,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v2',
+  version: 'v3',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -611,7 +612,7 @@ var DAYS = [
       { time:'~21:00', type:'transport', badge:'Requested', status:'requested',
         title:'Private transfer to Janu Tokyo', sub:'Narita → Azabudai Hills · driver details to follow',
         q:'Janu Tokyo', addr:'1-2-2 Azabudai, Minato-ku, Tokyo 106-0041',
-        notes:'Narita lies well outside the city, so expect to reach the hotel late in the evening. If you would like something to eat, Janu’s room service is the easy answer.' }
+        notes:'Narita lies well outside the city, so expect to reach the hotel late in the evening. If you would like something to eat, Janu’s room service is the easy answer. This is your hotel for six nights, until 27 December.' }
     ] },
 
   { date:'2026-12-22', dayNum:2, weekday:'Tuesday, 22 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:null, feature:true,
@@ -633,7 +634,7 @@ var DAYS = [
     headline:'Ramen at lunch, tempura at night',
     notes:'Keep lunch light: dinner is a full tempura omakase.',
     stops:[
-      { time:'Lunch', type:'restaurant', badge:'To be chosen', status:'pending',
+      { time:'Lunch', type:'restaurant', badge:'To be confirmed', status:'pending',
         title:'A bowl of ramen', sub:'Lunch · place to follow',
         notes:'We will share the place with you. Most good ramen shops take no reservations: buy a ticket at the machine, sit, slurp, and leave when you are done.' },
       { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
@@ -699,7 +700,7 @@ var DAYS = [
       { time:'Afternoon', type:'hotel', badge:'Confirmed', status:'confirmed',
         title:'Capella Kyoto', sub:'Miyagawa-cho · three nights',
         q:'Capella Kyoto', addr:'130 Komatsu-cho, Higashiyama-ku, Kyoto 605-0811',
-        notes:'One of Kyoto’s newest great hotels, built into Miyagawa-cho, a working geiko district beside Kennin-ji. Gion, Yasaka Shrine and the river are all within a walk.' },
+        notes:'One of Kyoto’s newest great hotels, built into Miyagawa-cho, a working geiko district beside Kennin-ji. Gion, Yasaka Shrine and the river are all within a walk. Three nights, until 30 December.' },
       { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Yasaka', sub:'Dinner · French teppanyaki · Park Hyatt Kyoto',
         facts:['French teppanyaki','2 covers','20:00'],
@@ -745,7 +746,7 @@ var DAYS = [
       { time:'Afternoon', type:'hotel', badge:'Confirmed', status:'confirmed',
         title:'Janu Tokyo', sub:'Azabudai Hills · five nights',
         q:'Janu Tokyo', addr:'1-2-2 Azabudai, Minato-ku, Tokyo 106-0041',
-        notes:'Your second stay, until 4 January.' },
+        notes:'Your second stay: five nights, until 4 January.' },
       { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Sushi Mitsui', sub:'Dinner · Sushi omakase · Azabu-Juban',
         facts:['Sushi omakase','2 covers','20:00'],
@@ -1144,6 +1145,7 @@ function overview(){
 }
 window.jumpDay=function(n){var c=document.getElementById('day-'+n);if(!c)return;if(!c.classList.contains('open'))toggleDay(n);c.scrollIntoView({behavior:'smooth',block:'start'});};
 
+function addDay(iso){return new Date(Date.parse(iso)+86400000).toISOString().slice(0,10);}
 function routeSummary(){
   var rows=[],cur=null;
   DAYS.forEach(function(d){
@@ -1155,7 +1157,7 @@ function routeSummary(){
   rows.forEach(function(r){
     var ho=HOTELS[r.hotel];if(!ho)return;
     var n=daysBetween(r.start,r.end)+1;
-    h+='<div class="route-row"><div class="route-dates">'+fmtDate(r.start,{day:'numeric',month:'short'})+' · '+n+(n===1?' night':' nights')+'</div><div style="flex:1;min-width:0"><div class="route-city">'+esc(ho.city)+'</div><div class="route-hotel">'+esc(ho.name)+'</div></div></div>';
+    h+='<div class="route-row"><div class="route-dates">'+fmtDate(r.start,{day:'numeric',month:'short'})+' – '+fmtDate(addDay(r.end),{day:'numeric',month:'short'})+'<span class="route-nights">'+n+(n===1?' night':' nights')+'</span>'+'</div><div style="flex:1;min-width:0"><div class="route-city">'+esc(ho.city)+'</div><div class="route-hotel">'+esc(ho.name)+'</div></div></div>';
   });
   return h+'</div>';
 }
@@ -1553,8 +1555,8 @@ function renderEmergency(){
 ═══════════════════════════════════════════════════════ */
 var HCIStatement=(function(){
   var BLOBS={
-    guest:'OY1JN9cupT3ytiO3OFEGQtgQyfgKLHJ/iIvkg6gk5dSkJEli2/N60DgDb0uvD0Ma/RYSUB1+Bdu6Eq3hewAckBl/SlEWXiVPOL6RwYvy1suuN5syEGTMKR44e2ocLbz0F+V/eEyAdkwEa7UfcdP2KCJ3guGFx/NCzcEENB/I6pSBYszYVtOVlSxogIoSHMbAdcg7pkoC8pdbJufS3X5ko6TbdmORHjRsRHNAkq+WZoe3weaou80yQqVUGVXpiHbQ/D1iZDrPldhaibkc+U8m4jCLFiT8VKTrkvFgog09K+p0bwuCBvjNvQHXC6XakKqEVRXRHx5QuxhZ6hIFqxQmIDID6VXqn/ZNEO1OvRqdsv9AX/CsJ3YC73qUnlIEcY8pMWX0TK3Zj70VHMWCfHTf7/SS0D0rtxqwKbAsxsHf/MqfsC7uPV8QlPq2ju5QsSxDVQcNP9Cl/oVluGwP+RqbGd4UOA7oI6Q5/1hij+WNA/hYGMTF00i/dXVAcc9M5uUhSP+5W01ckyGm1N413ms2nsNIQPjtZ6L/r4nJ9mZQd6ZAKb5Qo6IwBDcgXBPm8ngpTMCoCTvLbL1NEUyx6FJPyL9793yJ1VrNv+gnkIcjYefxC/poOSTBqZybfoTlmmBVdA9S2oMPQ7poQ60nkKLu7O2lcdHVbXqSFJvPoIsq533ZaCL73eUdAIjC/8WLNOA7xII4rh9MTdS+2RXHABEmRJHv5xm7oVXUo+xay9mMiXCKXb90CWUw2/LdFM307IAjhiXUexRdVo9lOewBWSXXWK2rKTBvkUiRpZ9sUgGBzkNTtopUxJVDM8sK6RqDAA1HNSIonvhYu0syQJTy+NbKSEojELr86kpka2XLYokjGKfPhHzzs61dFbT5O3v9+/Cve26oymfauf5104/g47gKNKBhZdaqFaAW+GSKaaasALQOe0bshUBD7KzQqqrLWSbrxHVUheWRQWr+yVddotlwnb0kHdvk3VqnBbxt1HREXvsMOaw0rmIMox4wk1SWcHoxmKmwhmXZqaRg/BiNx4JuEJM65kXr+QWC2963wfLqFXHHdGGon2kuY30se4wu80yy5+EGyJ2jXjst9SizUiSr5JvDseTU+RQo26qtFnpDnZHqZzH9Hl/O4pY2n7JPJKTgK39Y6dcI21lW27Jgb0CDBWrKNJwuMkeaRiVPpofXSubsS8cDzdBZ3uJ5DGnPI/HsMMhEKXGgr8/ZNkLSi1iT/538op0Ufno73nk4h7wORG8rv/Hqel+cqjCG1Z7F+iiiW647ev+qS0F5khzF7q5UMC6Vrsz+monUgT1VxHpV1IOqwu0P1PDImRMO6cseIvQ8hj7CK6Q5FgyY2Ezl9yT1VZnGatVcHqo/HstMD8pPq9CScLJH173g9J0WqALWGZDHDYvnrEnRflQl4A8oFd6Cu7IU7QQPzzhMbRgQr1SKFdKMA99gQGcoXKw98AqqvgGfcDWH6pktmtRArBSrSVHw0m+0ArL0sElcBJ2vJT/SLBHwDX/SGc27Bwd1xYqa1On5hmdlxzg5IfivoDoh/c+fM6fF79+bXtPvwlLBO5Bw/GRGjz9lHhG/qeeovhxa0c7chM8/FvI=',
-    staff:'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'
+    guest:'pVAey5iadbf8dFEy1pAzZVmndvPHEufGLT8sLyXrRNOGFCJWdFbWEV6jGJQRSP5bkMdAimFCDMTEfbs1DeP+ZWWDUKwipRrOcjDvp2g+F1CFtzuTpRZtY7JrZx/dd3YDHuI6Ocxug6ROp3XQ9h8hCXA1SOddMNRdykOKOwrHB5aSOHr7sSFrSu6n3UrIKLCuBUUT3GDpZVAypaK2C8SMQuX722tH2zKJyoHm1IFXFVI0vJCwdC3d+Gip5gRh0cTBA2eR6lTXbHdODWz0KXt4Mym0J+DYqNIJntp541yJnpxutG08Ag8qTfKDYxOdxrNeZTP1V4gUcTXRHRRSVBLTyh/Jgkm96twAU1pcfjNqurVz0thrTyaHfuxqSFK1c3Xlxvz5WWls6Y3twYuyJQWnq24PfMVu6+vDQu+dTmqCESRPk07J/sq8jExPiuJoouQhydjIhmDaVUAn5GoBCpVVHsFdRHwyqcXU4rKkdX2elITubcrvo4xKKSKxJIcFTRYkf99mZhAblUFc9/KsSe2dSNrJCXng5L1nrgdRGzTgHjMo1XjQTXDE/ODIbfw2mov6FMmVCHzCEPLPL6FLHsFB9s7xVwVGMWT9JWrpgEOoaMeJjtbcN/lXBmcR7WL6ht1nvPzzcFrZKl1Wz3fiYyVuEZRuolKfoO2zIKaVKXQCPhe4HZVk4usoQM/2Jt8r3gvsqZ+L2HB8qpyBG85tEOewDA9vRPXAPnZjMdyDjlp2TFftiul8r4Iz2mJiS3PZ3hCCM0znaQERk8RXO6pF+ghhlrLb587WZuLPY9JZqVM0A9wLjYhTC1OmEw68c6kHz3wegJI1Pjdv60p5iyZmOgNbBtQiJeZ6n8DBbnREIa8VyD2iQ4FRRSTdLJ283xe/sSr9OPRj1xzF3ViBb+Lk54vApuzprBJLl4nsvoNIrj/NzK0juX5cieTZeAVb8ORcvNx8GOKFaG8UaNzEDijmSFn8FAsnIf7bSY+ZLhUgPMCfY5PW6j9RXymXnYLjhYHACwn6dxgXG0QZpGdmL8HbQ0sUGwHmJ1PcZhgsQNwtntMV+HoIoqyFn9uRlg7zdzHwRkVcXzcPton20AbrY6bcpwZjm8HGIAmTLdwZGWC0EaluSJvsB6EKX83iUiIPs9V2NUJRzKVlTl764aiqc16ocwAn/qQ3CIE96kRcI/AEvYp0hdEG72yeQbk2jw862ADhug/U4MArQudBbrws/IvEEYu5yaoTsVluDOuz5Bv/tpY43q7D9uI8yEPOGpqn4E1/O8+cI6gBvwqarPVPuUSuojANZ0N+VziZegjOlFBpokaQ3aluHxoKBc+HXICwoOFYF7/IqodCZ2//FMIu53JjSx+07mgjllMfiwBGB+fZr4T8COLvvu6BHNJCJ3dmDubhNlkaW5pfF8cJUM4Qvcye0vUKm8UAZ7qAEIWq9w7EuQv/4kgS7Sq+U2ec1CF+F2pYV5FblpZhe8uuT8knCOJO6DtNMmxMxYHm51iwOR6O537EqkQLUD2+PIMqVmQXbVpEUTiLc56rq/ZQgxCGH1XJliUmljuzsxDBo1YfgOUTJvyM5Qy9/8KUV7qvYqBdtI0k8WMQh5R9P7o=',
+    staff:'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'
   };
   var ITER=250000, IDLE_MS=120000, idleTm=null, unlocked=false;
   function el(){return document.getElementById('tab-statement');}
