@@ -458,7 +458,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v1</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v2</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -550,7 +550,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v1',
+  version: 'v2',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -567,8 +567,8 @@ var CONFIG = {
     tomoko:  { display:'Tomoko-san', chip:'🌿 Tomoko-san · Tokyo', role:'Happy Camper · Tokyo office', icon:'🌿', tel:'+819061589006', wa:'819061589006' },
     gerhard: { display:'Gerhard', chip:'💬 Gerhard · WhatsApp', role:'Happy Camper · WhatsApp', icon:'💬', tel:'+818069892107', wa:'818069892107' }
   },
-  /* FX defaults (offline). JPY per 1 unit. USD from planning canvas (0.00618181). */
-  fx: { USD:161.77, EUR:175.30, GBP:202.90 },
+  /* FX defaults (offline). JPY per 1 unit. USD from planning canvas (0.00617755). */
+  fx: { USD:161.88, EUR:175.30, GBP:202.90 },
   weather: {
     Tokyo:  { lat:35.6762, lng:139.6503, norm:'typically 2–11°C, dry and bright' },
     Kyoto:  { lat:35.0116, lng:135.7681, norm:'typically 1–10°C, crisp' }
@@ -577,11 +577,10 @@ var CONFIG = {
   diet: { url:'https://diet.happycamper.food' }
 };
 
-/* Hotels · mapsLink: paste verbatim maps.app.goo.gl links (preferred over q). tbc:true = not yet settled, no map or phone */
+/* Hotels · mapsLink: paste verbatim maps.app.goo.gl links (preferred over q). add tbc:true while a hotel is not yet settled */
 var HOTELS = {
   janu:    { name:'Janu Tokyo', area:'Azabudai Hills · Tokyo', city:'Tokyo', q:'Janu Tokyo', addr:'1-2-2 Azabudai, Minato-ku, Tokyo 106-0041', mapsLink:null, tel:'+81367312333' },
-  capella: { name:'Capella Kyoto', area:'Miyagawa-cho · Kyoto', city:'Kyoto', q:'Capella Kyoto', addr:'130 Komatsu-cho, Higashiyama-ku, Kyoto 605-0811', mapsLink:null, tel:'+81755418877' },
-  tbc:     { name:'Hotel to be confirmed', area:'Tokyo · 30 December to 4 January', city:'Tokyo', tbc:true }
+  capella: { name:'Capella Kyoto', area:'Miyagawa-cho · Kyoto', city:'Kyoto', q:'Capella Kyoto', addr:'130 Komatsu-cho, Higashiyama-ku, Kyoto 605-0811', mapsLink:null, tel:'+81755418877' }
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -591,6 +590,7 @@ var HOTELS = {
    tbc:true — a table being arranged, shown without a name
 ═══════════════════════════════════════════════════════ */
 var FRAGRANCE = 'No perfume, cologne or scented products, including fabric softener on clothing. Remove watches and rings at the counter.';
+var NOSCENT = 'No perfume or scented products, please, fabric softener included.';
 var GRILL = 'Charcoal grill: wear something you won’t mind smelling of the grill. No perfume, please, fabric softener included.';
 
 /* Each day: cities (badges + weather), hotel key (null = departure), people keys, stops chronological */
@@ -689,8 +689,8 @@ var DAYS = [
         alert:GRILL }
     ] },
 
-  { date:'2026-12-27', dayNum:7, weekday:'Sunday, 27 December', cities:['Tokyo','Kyoto'], hotel:'capella', people:[], occasion:null,
-    headline:'To Kyoto',
+  { date:'2026-12-27', dayNum:7, weekday:'Sunday, 27 December', cities:['Tokyo','Kyoto'], hotel:'capella', people:[], occasion:null, feature:true,
+    headline:'To Kyoto, and dinner above the pagoda',
     notes:'From Tokyo to the old geiko quarter of Miyagawa-cho. Trains are at their busiest at the end of the year.',
     stops:[
       { time:'Daytime', type:'transport', badge:'To be confirmed', status:'pending',
@@ -700,9 +700,12 @@ var DAYS = [
         title:'Capella Kyoto', sub:'Miyagawa-cho · three nights',
         q:'Capella Kyoto', addr:'130 Komatsu-cho, Higashiyama-ku, Kyoto 605-0811',
         notes:'One of Kyoto’s newest great hotels, built into Miyagawa-cho, a working geiko district beside Kennin-ji. Gion, Yasaka Shrine and the river are all within a walk.' },
-      { time:'Evening', type:'restaurant', badge:'Open', status:'pending',
-        title:'Dinner', sub:'Nothing booked yet',
-        notes:'Many Kyoto restaurants close on Sundays. Tell us what you feel like and we will find the right table.' }
+      { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
+        title:'Yasaka', sub:'Dinner · French teppanyaki · Park Hyatt Kyoto',
+        facts:['French teppanyaki','2 covers','20:00'],
+        q:'Yasaka Park Hyatt Kyoto', addr:'Park Hyatt Kyoto 4F, 360 Masuya-cho, Higashiyama-ku, Kyoto 605-0826',
+        notes:'The best first evening Kyoto can offer: a teppan counter on the fourth floor of the Park Hyatt, with the Yasaka Pagoda lit up beyond the glass. This is teppanyaki with a French accent, closer to a tasting menu than a steakhouse, cooked in front of you course by course. At this time of year there is one menu, the festive dinner course, at ¥44,000 per guest plus 15% service, settled at the restaurant. The hotel stands on Ninenzaka, so take the stone lanes slowly on the way: they are almost empty at this hour.',
+        alert:NOSCENT }
     ] },
 
   { date:'2026-12-28', dayNum:8, weekday:'Monday, 28 December', cities:['Kyoto'], hotel:'capella', people:[], occasion:null,
@@ -717,31 +720,41 @@ var DAYS = [
         notes:'We are glad to arrange a table, or a quiet evening at the hotel.' }
     ] },
 
-  { date:'2026-12-29', dayNum:9, weekday:'Tuesday, 29 December', cities:['Kyoto'], hotel:'capella', people:[], occasion:null,
-    headline:'Your last evening in Kyoto',
+  { date:'2026-12-29', dayNum:9, weekday:'Tuesday, 29 December', cities:['Kyoto'], hotel:'capella', people:[], occasion:null, feature:true,
+    headline:'Wagyu kaiseki on your last evening in Kyoto',
     notes:'Nishiki Market is full of New Year food today: crowded, loud and worth it.',
     stops:[
       { time:'Daytime', type:'activity', badge:'At leisure', status:'pending',
         title:'The day is yours', sub:'Markets, tea and craft',
         notes:'Fushimi Inari is at its best early in the morning or after dark. Shops begin closing for New Year from about today, so buy tea and knives first.' },
-      { time:'Evening', type:'restaurant', badge:'Being arranged', status:'pending', tbc:true,
-        title:'Dinner in Kyoto', sub:'Our selection · 2 covers',
-        notes:'We are arranging this table now and will share the name and time once it is secured.' }
+      { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
+        title:'Niku no Takumi Miyoshi', sub:'Dinner · Wagyu kaiseki · Gion',
+        facts:['Wagyu kaiseki','2 covers','20:00'],
+        q:'Nikunotakumi Miyoshi', addr:'570-15 Gionmachi Minamigawa, Higashiyama-ku, Kyoto 605-0074',
+        notes:'Beef, treated with the discipline Kyoto usually keeps for fish and vegetables. Tsutomu Ito builds a full kaiseki around Tajima wagyu: raw, simmered, in broth, over the fire, each course a different cut and a different idea. It is rich, so let lunch be small. After Nakahara in Tokyo you will see how far apart two great beef houses can be: there the grill is the point, here it is the progression. The entrance is down a Gion alley and easy to walk past, so allow a few extra minutes.',
+        alert:NOSCENT }
     ] },
 
-  { date:'2026-12-30', dayNum:10, weekday:'Wednesday, 30 December', cities:['Kyoto','Tokyo'], hotel:'tbc', people:[], occasion:'Snow',
-    headline:'Out of Kyoto, into the snow',
-    notes:'You leave Capella Kyoto today. The ski plan and your travel are still being settled.',
+  { date:'2026-12-30', dayNum:10, weekday:'Wednesday, 30 December', cities:['Kyoto','Tokyo'], hotel:'janu', people:[], occasion:null, feature:true,
+    headline:'Back to Tokyo, and sushi at Mitsui',
+    notes:'You leave Capella Kyoto today and return to Janu Tokyo for five nights. It is one of the busiest travel days of the Japanese year.',
     stops:[
-      { time:'Morning', type:'transport', badge:'To be confirmed', status:'pending',
-        title:'Leave Kyoto', sub:'Travel details to follow',
-        notes:'One of the busiest travel days of the Japanese year. We will share your times here.' },
-      { time:'Daytime', type:'activity', badge:'To be confirmed', status:'pending',
-        title:'Skiing', sub:'Resort and equipment to follow',
-        notes:'To arrange rental equipment we need heights, weights, shoe sizes and ski level for each of you. Please send them on WhatsApp.' }
+      { time:'Daytime', type:'transport', badge:'To be confirmed', status:'pending',
+        title:'Kyoto → Tokyo', sub:'Travel details to follow',
+        notes:'We will share your travel times and tickets here.' },
+      { time:'Afternoon', type:'hotel', badge:'Confirmed', status:'confirmed',
+        title:'Janu Tokyo', sub:'Azabudai Hills · five nights',
+        q:'Janu Tokyo', addr:'1-2-2 Azabudai, Minato-ku, Tokyo 106-0041',
+        notes:'Your second stay, until 4 January.' },
+      { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
+        title:'Sushi Mitsui', sub:'Dinner · Sushi omakase · Azabu-Juban',
+        facts:['Sushi omakase','2 covers','20:00'],
+        q:'Mitsui Azabujuban', addr:'THE CITY Azabujuban LIBERTA 5F, 3-10-2 Azabu-Juban, Minato-ku, Tokyo 106-0045',
+        notes:'The story closes a circle. Shō Mitsui spent eight and a half years beside Takahashi at Harutaka, where you dined on your first evening out, and it was Takahashi who brushed the wooden sign at his door. Mitsui led Sushi Shō in Nishi-Azabu before opening here under his own name in 2025. You will recognise the Edomae discipline, but the voice is his: calmer and more personal, with cooked dishes of real ambition before the nigiri. The counter is on the 5th floor, a short ride from the hotel.',
+        alert:FRAGRANCE }
     ] },
 
-  { date:'2026-12-31', dayNum:11, weekday:'Thursday, 31 December', cities:['Tokyo'], hotel:'tbc', people:[], occasion:'New Year’s Eve',
+  { date:'2026-12-31', dayNum:11, weekday:'Thursday, 31 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:'New Year’s Eve',
     headline:'The last night of the year',
     notes:'Ōmisoka, New Year’s Eve, is quiet and beautiful: a bowl of toshikoshi soba for long life, then temple bells at midnight.',
     stops:[
@@ -749,10 +762,10 @@ var DAYS = [
         title:'The day is yours', sub:'Many shops close early today', notes:'' },
       { time:'Evening', type:'activity', badge:'Suggestion', status:'suggestion',
         title:'A New Year’s Eve celebration', sub:'Our suggestion · details to follow',
-        notes:'We have an idea for seeing in the New Year in Tokyo, and will share the details if you would like us to pursue it.' }
+        notes:'We have a place in mind for seeing in the New Year in Tokyo. We are checking availability and will share the details with you.' }
     ] },
 
-  { date:'2027-01-01', dayNum:12, weekday:'Friday, 1 January', cities:['Tokyo'], hotel:'tbc', people:[], occasion:'New Year’s Day',
+  { date:'2027-01-01', dayNum:12, weekday:'Friday, 1 January', cities:['Tokyo'], hotel:'janu', people:[], occasion:'New Year’s Day',
     headline:'Happy New Year',
     notes:'The quietest day of the year: most shops, museums and independent restaurants are closed, while shrines and temples are full for hatsumode, the first visit of the year.',
     stops:[
@@ -764,23 +777,24 @@ var DAYS = [
         notes:'Hotel restaurants are the safest choice from 1 to 3 January. Please book ahead, or ask us to.' }
     ] },
 
-  { date:'2027-01-02', dayNum:13, weekday:'Saturday, 2 January', cities:['Tokyo'], hotel:'tbc', people:[], occasion:null,
-    headline:'The city wakes up',
-    notes:'Department stores begin to reopen, with fukubukuro lucky bags and the first sales of the year.',
+  { date:'2027-01-02', dayNum:13, weekday:'Saturday, 2 January', cities:['Tokyo'], hotel:'janu', people:[], occasion:'Snow',
+    headline:'A day in the snow',
+    notes:'A ski day from Tokyo. The resort and your travel are still being settled.',
     stops:[
-      { time:'Daytime', type:'activity', badge:'At leisure', status:'pending',
-        title:'The day is yours', sub:'New Year sales in Ginza and Omotesando',
-        notes:'Opening days differ from shop to shop at New Year. Ask us before crossing the city for one.' },
+      { time:'Daytime', type:'activity', badge:'To be confirmed', status:'pending',
+        title:'Skiing', sub:'Resort, travel and equipment to follow',
+        notes:'To arrange rental equipment we need height, weight, shoe size and ski level for each of you. Please send them on WhatsApp.' },
       { time:'Evening', type:'restaurant', badge:'Open', status:'pending',
-        title:'Dinner', sub:'Nothing booked yet', notes:'Many independent restaurants are still closed tonight. Tell us what you feel like.' }
+        title:'Dinner', sub:'Nothing booked yet', notes:'Many independent restaurants are still closed tonight, and you may be back late. We are glad to arrange something easy near the hotel.' }
     ] },
 
-  { date:'2027-01-03', dayNum:14, weekday:'Sunday, 3 January', cities:['Tokyo'], hotel:'tbc', people:[], occasion:null,
+  { date:'2027-01-03', dayNum:14, weekday:'Sunday, 3 January', cities:['Tokyo'], hotel:'janu', people:[], occasion:null,
     headline:'Your last full day',
     notes:'An open day for anything you have missed.',
     stops:[
       { time:'Daytime', type:'activity', badge:'At leisure', status:'pending',
-        title:'The day is yours', sub:'Last shopping, last walks', notes:'' },
+        title:'The day is yours', sub:'Last shopping, last walks',
+        notes:'Most department stores are open again, with New Year sales. Smaller shops may still be closed, so ask us before crossing the city for one.' },
       { time:'Evening', type:'restaurant', badge:'Open', status:'pending',
         title:'Dinner', sub:'Nothing booked yet', notes:'We are glad to arrange a farewell dinner.' }
     ] },
@@ -806,6 +820,9 @@ var PLACE_IDS = {
   'Janu Tokyo':'ChIJEWV5V2-LGGARWr133cObY_8',
   'Capella Kyoto':'ChIJo2d4PwAJAWARatMDAEMOnqs',
   'Ginza Harutaka':'ChIJ04DI3-iLGGARdv1aRxgdFO0',
+  'Yasaka Park Hyatt Kyoto':'ChIJ73R_CQgJAWARtRK1PpcocHE',
+  'Nikunotakumi Miyoshi':'ChIJ10NH2MMIAWARGQ-o1Y6eHhw',
+  'Mitsui Azabujuban':'ChIJTaauegCLGGARPugO77pOr0g',
   'Ginza Komon':'ChIJa6e_Yp-LGGARSysktrmwUWY',
   'Tempura Motoyoshi':'ChIJ3cFPK-aLGGARNaz58SuwM7M',
   'Kurosaki Minamiaoyama':'ChIJZeKfy5qLGGARQQalEwKOSqs',
@@ -850,6 +867,9 @@ var JA_DIR = {
   'Janu Tokyo':{ name:'ジャヌ東京', en:'Janu Tokyo', addr:'〒106-0041 東京都港区麻布台1-2-2', tel:'+81367312333' },
   'Capella Kyoto':{ name:'カペラ京都', en:'Capella Kyoto', addr:'〒605-0811 京都府京都市東山区小松町130', tel:'+81755418877' },
   'Ginza Harutaka':{ name:'青空（はるたか）', en:'Harutaka', addr:'〒104-0061 東京都中央区銀座8-3-1 6F', tel:'+81335731144' },
+  'Yasaka Park Hyatt Kyoto':{ name:'八坂（パーク ハイアット 京都 4F）', en:'Yasaka, Park Hyatt Kyoto', addr:'〒605-0826 京都府京都市東山区高台寺桝屋町360', tel:'+81755311234' },
+  'Nikunotakumi Miyoshi':{ name:'にくの匠 三芳', en:'Niku no Takumi Miyoshi', addr:'〒605-0074 京都府京都市東山区祇園町南側570-15', tel:'+81755612508' },
+  'Mitsui Azabujuban':{ name:'みつい（麻布十番）', en:'Sushi Mitsui', addr:'〒106-0045 東京都港区麻布十番3-10-2 THE CITY 麻布十番 LIBERTA 5F', tel:'+81344003023' },
   'Ginza Komon':{ name:'銀座 鼓門（こもん）', en:'Ginza Komon', addr:'〒104-0061 東京都中央区銀座7-6-4 GINZA7ビル 9F', tel:'+81359628712' },
   'Tempura Motoyoshi':{ name:'天ぷら 元吉', en:'Tempura Motoyoshi', addr:'〒150-0021 東京都渋谷区恵比寿西2-8-11 Granbell Ebisu IV 3F', tel:'+81364550200' },
   'Kurosaki Minamiaoyama':{ name:'くろ﨑（くろさき）', en:'Kurosaki', addr:'〒107-0062 東京都港区南青山4-16-15 FPG links MINAMIAOYAMA B2F', tel:'+81364554596' },
@@ -1142,7 +1162,7 @@ function routeSummary(){
 function renderItinerary(){
   var today=isoToday();
   var nights=DAYS.filter(function(d){return !!d.hotel;}).length;
-  var chips=['👥 Two guests','🍣 Five tables confirmed','🎄 Christmas in Tokyo','🎍 New Year in Japan'];
+  var chips=['👥 Two guests','🍣 Eight tables confirmed','🎄 Christmas in Tokyo','🎍 New Year in Japan'];
   var h='<div class="trip-banner">'
     +'<div class="trip-banner-kana">A Private Journey · Happy Camper</div>'
     +'<h2>'+esc(CONFIG.tripTitle)+'</h2>'
@@ -1533,8 +1553,8 @@ function renderEmergency(){
 ═══════════════════════════════════════════════════════ */
 var HCIStatement=(function(){
   var BLOBS={
-    guest:'fSTDTonBo6z2cua6rL+bXXdTfFweLgSCseHyUaon9qhkSpqIC23HnPc18ImrugyTrWMH/6cD1Sjhxn8WqsTilUuPXQm7fCTrJgAdHsYFDJBJWkcppr78SxTnFbzgtxor1zyafumDtB/BHfBvWSjITOYNvarXPvF4OUORvid7s/C29KHHrbRdCGcaEE8+aRYrS7sA9KNJjmmk5a9XnW2qQDBByMybHiOY37+jPe11poEgpjXOjSKq9Yt8qp1RWzWyckYgDZm7Un4zC6dyZx/uB9xsrGuLcNeXMyybui4rkA8/Agqf6EfmeGMeSOyIux1JLLEbhpOlGqyZzvowECOvtmiHgC7QmPc7sS7GuiULjqT4H6gKFjDAaodFWi0nUnpEX1ULMB0YfmkEYaFfjsPASaz+w/NBJ5uWFKtpefXOU750aS7XSjl21mZq0NomPgGl4HgtLNfNpDk36ykb9eNjyhE9orxtCSsZh8+1KTkhCPIXKyeRLbbA8p1FTgyWKOuuQ70k1SIxpMTrhqCUxi4DPEe0uxkEzIe2cmfVMtfzYmR8hhRoueLIMcJQNqZgwaV0oT+/ckew38EL7ggvCbfHicIgyuY2k9PEOoOBSDgUjhoDLW03ZfhrdqLernwcpgjUpiGcPFQRl8AEXM9rf48y5/Y3tWsEaVO0Nm8kW6wCUcf4lKeTYkitWNCK+MMLSU2Uwx7iHoFe1GseX4FH93vT9k+hOLeq6+paoE5+QoylTle7OnOURULhYSnZ3sTnuhxW+/SOHx2ewq2WpQF5WuiDrbFf5KyJqwZadE4vlMzDTXD75XpxPcwTjEkelu7h6Y/waZNkthQBOzrDvtrIi6E8VNtzgbX9N3xBOutFvs8mIxcIbmAF1LbgjTEywgx0/mvTfma5i2wLMATISnpBV7IPOBLqBf5c7axOPtkwdIDCi5Bf6UC7VMNpz8/WFn8SEWonFImEPC6OLlhxYMzmhCfOLHsl1KEIL1K5STkht2FCwBS5VEpyXg2TKARw0ry2WDX2OS0T/C3VG0iSzgw2/Jc0zSv4sm15wv11aren0+A8Ro4qzj4XaMkJ0J2Sh3sqtdgu6EYqluiJzLK3/j1ImWCCBNIOs2VY2KHVg+/jY4xNhAje14ah7hGLrlntoM7YmZ8=',
-    staff:'IKZs2xhy3Ne4+5mdIPV/oGv/XRPRFXdAtbzFT/TyRYy0y9rpWQtZra0uHRxaiDKMk1AyUEbrq/7G5G2xtHuASu7+S/R5je3Hf2S5r1lb+QBu+RNef/Ebr3GGMp+h9yNPJWEKd/gWUvQpvJYaIv+ruRUgn51TWxabIO5t9KjbPSiRxlXzc3vV8kxZWsGjXZL1pw81fHqJxbWJ0rkYBQGtpgG4KKKx58TF+h3D457Zy9d3PxOp8RK1iRA+WUR9rZvlfi6yQfgaVmbHrx3C0MVRSICeVcF0YjyP6A4uks0wZMWQtkMTuaVMdswK1ZUSP9Dm8btX53t0V2fedmR82FANSNaK1/UVXIKuowrK4eW3dO8R55j/K9yVvsZZvvlxnPY8i6ghjbfYctZ5Xcvkx8DanMp/yCQTILQB3OG+85Q3PqUv5HiqrNrr2PDaIb4OO2wZuKFoxXL6H+nEYDmcf/3l8Pfbs9a+PVxGhrGxQwD4F6KuokcQDT20JuHZZNNTW60V6ACUke/ZJOK/H+v60ZtFiGBY3dGDNqo4ZZBZtE9+M4NbmxoomgKBz4eyn1yT7kWSO1xwjndZt3MKv0Sl263RjqE+3zKZBHZNv3OOpO8vNlkOvm227slrwnBzCWUh/t9SST9iL8KKxE6loNS4w79iZbQVTeRTg/JJRbUdT67l5tHTXLBh5K5fnN6YoHU1f+dOFv06zWLOqEXkcN/8/IILIf3G0JQSWmbc/7j9vwJ5yXi15+KkXSbC7vya+etW3ibBiiXz7SuwUdKEnINs2QZ0xo/DenVyo/RHxVSqQ0EP6YYI1xskkYviYGwK+xKRIzZnssVvBYqZ0XbNSPF6Bkgjv1nEwP8jJVZb2PaOxDlfvyYOtd8sxlab1ij5wOiXbAV0UQ+5sBsaQRDYFzcp50Vn8k/0bdq0POeN2QNE/sVrjYC8EE+kw8NiH9MMnkNG91KaYmh77MTjypO9/B1vH/hdwCuMWBrbFJK3h5YMK8VFraBssF22iREXk3a2XXM5LRQxyAI3WJnLN4u4wW/1D3RuvwU2DqXTpFOydKkk+rg9J19o/zUTftjV018ZbQYYvVyMgwLVrDltf5ZUpKOQQPyo0Xz5yco7Dy5JsTL/rOQWTsGcno392exvw/x5dr/I4TxGCRCsm8iB8Tv0B40jXf05D5iTn7Kgrde+6lG3FW0oxeXLMn1eMW2kwLVm7m3n6+EMutAnUnHfqrJJeNz3Qu4OkRUOaKxKypCmhcrA5g9CpHWZ/L4nBVIwZgUnsRx4txWOeb6SSku7+542FqJbh13VVXHkD1A87RaRcNRZUjq8fQSYFTICTcmykmWyeapB3BCUFgZjOTc9AuAVh7NFPRTxKuUfHl6V90VnCkWOXvg39p3Col4FGeSgf3+fxFusK+M6Zc5oPUM/Ut3lLgsAyMBkjzW+Lvs26kO6aJAedHCHfuH6ok4kIKSAfEekJ4qxKTUWgPKLsFM45c1W0UNE9x/c1o66CEAZ3vIW06z7vkx+v4CbqvDWcqxlBbO1HN/z+tFSswhnBhZssOzDFY7z7vGRW0/Wz3Dte5+c0vTW2bHm/Okzrc0o4PJ1pYuH7JheOrEIjPOOtg4RPKROQfZZdA+6BpLabILy3+NkQBmMQAYX0iU5GN8ZRMy50JBtjfOiZUw0yFJKGHDU1j6/a2L7SoiHEnSK/RP26geFxMMC+KFwwMGgJHGS03YUvARW973BPa5/26ESroh1USWJ7aGI/RxzIt21UC3ojR6p69Rnm6QVL12SufRU87DoNm3QPaGRuooLcZoGgVy78JplnzNgYryBqNz7xPVmWVddaSKcyonJyPEkfFPc3+6IhL6Zz3+JzkgMaAJPdGS+VVDaa4m+tA94DqJvcjGtqTXT6ed8odDIdGR5e9GdOgAqRfx9Syvro/wR5LLzWtmjZpF81s+TzVEGv3bzQYQKyDuun5BPBAdP1Ed3vAkW4U3hQqwxYlSAF/UDuxsv6QD57+iU1HW8Mx3qYSBSwQoypq1NipaROq+f+O2MJ5Du/0cLTQj3Plwl9pmoD3Cw3VcjPhS0M3Dz4C9lq29KltaIMq5s6jYYsNjizKbBbBNos5fniXcs6GJn6ftjlX0nFscGfKVRKy6IahWphPRqc5wHTz8XSNJvkQGCr8bQdQyCkUCM27ZCFAUqCYl65XGE+u1kiAtGUi/+y+tOKYklaw1Rf7gNPbtrHgmKBnkES+zD4LpAfdO95SBE24p94nCwvAF2T95sIwXTEWQ5kfn2Vr6m+3UtAHo56ukn9Ah7zjFQbTUzR9iW9+UXkS+r3ezdXbUYXqZFk5Yduxj1/hpvXz/K4bKrUTlYwWwbN9hQ9uIFew=='
+    guest:'OY1JN9cupT3ytiO3OFEGQtgQyfgKLHJ/iIvkg6gk5dSkJEli2/N60DgDb0uvD0Ma/RYSUB1+Bdu6Eq3hewAckBl/SlEWXiVPOL6RwYvy1suuN5syEGTMKR44e2ocLbz0F+V/eEyAdkwEa7UfcdP2KCJ3guGFx/NCzcEENB/I6pSBYszYVtOVlSxogIoSHMbAdcg7pkoC8pdbJufS3X5ko6TbdmORHjRsRHNAkq+WZoe3weaou80yQqVUGVXpiHbQ/D1iZDrPldhaibkc+U8m4jCLFiT8VKTrkvFgog09K+p0bwuCBvjNvQHXC6XakKqEVRXRHx5QuxhZ6hIFqxQmIDID6VXqn/ZNEO1OvRqdsv9AX/CsJ3YC73qUnlIEcY8pMWX0TK3Zj70VHMWCfHTf7/SS0D0rtxqwKbAsxsHf/MqfsC7uPV8QlPq2ju5QsSxDVQcNP9Cl/oVluGwP+RqbGd4UOA7oI6Q5/1hij+WNA/hYGMTF00i/dXVAcc9M5uUhSP+5W01ckyGm1N413ms2nsNIQPjtZ6L/r4nJ9mZQd6ZAKb5Qo6IwBDcgXBPm8ngpTMCoCTvLbL1NEUyx6FJPyL9793yJ1VrNv+gnkIcjYefxC/poOSTBqZybfoTlmmBVdA9S2oMPQ7poQ60nkKLu7O2lcdHVbXqSFJvPoIsq533ZaCL73eUdAIjC/8WLNOA7xII4rh9MTdS+2RXHABEmRJHv5xm7oVXUo+xay9mMiXCKXb90CWUw2/LdFM307IAjhiXUexRdVo9lOewBWSXXWK2rKTBvkUiRpZ9sUgGBzkNTtopUxJVDM8sK6RqDAA1HNSIonvhYu0syQJTy+NbKSEojELr86kpka2XLYokjGKfPhHzzs61dFbT5O3v9+/Cve26oymfauf5104/g47gKNKBhZdaqFaAW+GSKaaasALQOe0bshUBD7KzQqqrLWSbrxHVUheWRQWr+yVddotlwnb0kHdvk3VqnBbxt1HREXvsMOaw0rmIMox4wk1SWcHoxmKmwhmXZqaRg/BiNx4JuEJM65kXr+QWC2963wfLqFXHHdGGon2kuY30se4wu80yy5+EGyJ2jXjst9SizUiSr5JvDseTU+RQo26qtFnpDnZHqZzH9Hl/O4pY2n7JPJKTgK39Y6dcI21lW27Jgb0CDBWrKNJwuMkeaRiVPpofXSubsS8cDzdBZ3uJ5DGnPI/HsMMhEKXGgr8/ZNkLSi1iT/538op0Ufno73nk4h7wORG8rv/Hqel+cqjCG1Z7F+iiiW647ev+qS0F5khzF7q5UMC6Vrsz+monUgT1VxHpV1IOqwu0P1PDImRMO6cseIvQ8hj7CK6Q5FgyY2Ezl9yT1VZnGatVcHqo/HstMD8pPq9CScLJH173g9J0WqALWGZDHDYvnrEnRflQl4A8oFd6Cu7IU7QQPzzhMbRgQr1SKFdKMA99gQGcoXKw98AqqvgGfcDWH6pktmtRArBSrSVHw0m+0ArL0sElcBJ2vJT/SLBHwDX/SGc27Bwd1xYqa1On5hmdlxzg5IfivoDoh/c+fM6fF79+bXtPvwlLBO5Bw/GRGjz9lHhG/qeeovhxa0c7chM8/FvI=',
+    staff:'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'
   };
   var ITER=250000, IDLE_MS=120000, idleTm=null, unlocked=false;
   function el(){return document.getElementById('tab-statement');}
