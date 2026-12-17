@@ -459,7 +459,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v3</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v4</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -551,7 +551,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v3',
+  version: 'v4',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -802,14 +802,22 @@ var DAYS = [
 
   { date:'2027-01-04', dayNum:15, weekday:'Monday, 4 January', cities:['Tokyo'], hotel:null, people:[], occasion:'Departure',
     headline:'Until next time',
-    notes:'We confirm your pick-up time once we have your flight.',
+    notes:'An afternoon flight from Narita to Doha, then on to Jeddah overnight. We confirm your pick-up time from Janu Tokyo before you leave.',
     stops:[
-      { time:'TBC', type:'flight', badge:'To be confirmed', status:'pending',
-        title:'Flight home from Tokyo', sub:'Flight, airport and time to follow',
-        notes:'Please send us your updated flight details so we can arrange your car.' },
+      { time:'TBC', type:'transport', badge:'To be confirmed', status:'pending',
+        title:'Private transfer to Narita', sub:'Janu Tokyo → Narita Terminal 2 · time and driver to follow',
+        q:'Narita Airport Terminal 2', addr:'Narita Airport Terminal 2, 1-1 Furugome, Narita, Chiba 282-0004',
+        notes:'Narita lies well outside the city and the drive can take up to two hours, so we will set a pick-up time in the late morning.' },
       { time:'TBC', type:'activity', badge:'Requested', status:'requested',
-        title:'VIP departure assistance', sub:'At the airport · two guests',
-        notes:'Requested for you. We confirm it once your flight is known.' }
+        title:'VIP departure assistance', sub:'Narita Terminal 2 · two guests',
+        notes:'Requested for you. We will share the details here once it is confirmed.' },
+      { time:'16:55', type:'flight', badge:'Logistics', status:'logistics',
+        title:'Depart Narita · QR 809', sub:'Qatar Airways · Narita Terminal 2 16:55 → Doha 23:40',
+        q:'Narita Airport Terminal 2', addr:'Narita Airport Terminal 2, 1-1 Furugome, Narita, Chiba 282-0004',
+        notes:'Please be at the Qatar Airways counter about three hours before departure.' },
+      { time:'01:00', type:'flight', badge:'Logistics', status:'logistics',
+        title:'Doha → Jeddah · QR 1184', sub:'Qatar Airways · Doha 01:00 → Jeddah Terminal 1 03:40, Tuesday 5 January',
+        notes:'Your connection in Doha, arriving in Jeddah early on Tuesday morning.' }
     ] }
 ];
 
