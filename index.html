@@ -459,7 +459,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v4</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v5</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -551,7 +551,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v4',
+  version: 'v5',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -646,12 +646,31 @@ var DAYS = [
     ] },
 
   { date:'2026-12-24', dayNum:4, weekday:'Thursday, 24 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:'Christmas Eve', feature:true,
-    headline:'Christmas Eve at Ginza Komon',
-    notes:'In Japan, Christmas Eve is a night for couples: restaurants are full and taxis are scarce, so please leave early for Ginza.',
+    headline:'Kusama and Nakamura at KURKKU FIELDS, then Ginza Komon',
+    notes:'A morning of art and architecture across Tokyo Bay, back in good time for dinner. This is one day we strongly recommend a private car. In Japan, Christmas Eve is a night for couples: restaurants are full and taxis are scarce, so please leave early for Ginza.',
     stops:[
-      { time:'Daytime', type:'activity', badge:'At leisure', status:'pending',
-        title:'The day is yours', sub:'Shops, galleries and winter lights',
-        notes:'The winter illuminations at Roppongi Hills, a short ride from the hotel, frame Tokyo Tower beautifully after dark. Tonight is a good moment to see them on the way to dinner.' },
+      { time:'09:30', type:'transport', badge:'To be confirmed', status:'pending',
+        title:'Leave Janu Tokyo for KURKKU FIELDS', sub:'Private car recommended · about an hour in light traffic',
+        q:'KURKKU FIELDS', addr:'2503 Yana, Kisarazu, Chiba 292-0812',
+        notes:'The drive crosses Tokyo Bay on the Aqua-Line to Kisarazu, in Chiba. On arrival we go straight to the information desk for same-day tickets to Kusama’s mirror room. The grounds are open 10:00–17:00 and closed on Tuesdays and Wednesdays; Thursday is an open day.' },
+      { time:'11:00', type:'activity', badge:'To be confirmed', status:'pending', featured:true,
+        title:'Yayoi Kusama · Infinity Mirror Room', sub:'Morning viewing 11:00–11:30 · same-day tickets',
+        facts:['Same-day tickets','11:00–11:30','Back-up 14:00–14:30'],
+        q:'KURKKU FIELDS', addr:'2503 Yana, Kisarazu, Chiba 292-0812',
+        notes:'Tickets are sold on the day at the information desk. If the morning session is full, there is a second viewing from 14:00 to 14:30.' },
+      { time:'12:00', type:'activity', badge:'To be confirmed', status:'pending', featured:true,
+        title:'Library in the Earth', sub:'Hiroshi Nakamura & NAP · underground library',
+        facts:['Advance reservation','Membership ¥1,000 per adult'],
+        q:'KURKKU FIELDS', addr:'2503 Yana, Kisarazu, Chiba 292-0812',
+        notes:'The part of the day we would secure first. Hiroshi Nakamura & NAP set this library into the earth itself. Entry needs an advance reservation and an individual membership (¥1,000 per adult). There was space when we last checked; nothing is booked yet.' },
+      { time:'Early afternoon', type:'activity', badge:'Open', status:'pending',
+        title:'Art around the grounds', sub:'Hokora in the Field · Kusama · Sebastian Masuda · FLACC',
+        facts:['Hokora ¥500 per person'],
+        q:'KURKKU FIELDS', addr:'2503 Yana, Kisarazu, Chiba 292-0812',
+        notes:'Hokora in the Field, a spherical space also by Nakamura & NAP, holds a mirror installation by Olafur Eliasson (¥500 per person). Outside are Kusama’s red polka-dot sculptures and Sebastian Masuda’s installation. If the FLACC gallery is open and time allows, it shows more Kusama and a work by Anish Kapoor.' },
+      { time:'Afternoon', type:'transport', badge:'Open', status:'pending',
+        title:'Light lunch, then back to Tokyo', sub:'Plenty of time before dinner at 20:30',
+        notes:'Keep lunch light: Ginza Komon is a long menu. Aim to be back at the hotel by late afternoon to rest and change before leaving for Ginza.' },
       { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Ginza Komon', sub:'Dinner · Seasonal Japanese · Ginza',
         facts:['Seasonal Japanese','2 covers','20:30'],
@@ -833,6 +852,7 @@ var PLACE_IDS = {
   'Nikunotakumi Miyoshi':'ChIJ10NH2MMIAWARGQ-o1Y6eHhw',
   'Mitsui Azabujuban':'ChIJTaauegCLGGARPugO77pOr0g',
   'Ginza Komon':'ChIJa6e_Yp-LGGARSysktrmwUWY',
+  'KURKKU FIELDS':'ChIJG5_UvUkJGGAR8zLjet-1e2E',
   'Tempura Motoyoshi':'ChIJ3cFPK-aLGGARNaz58SuwM7M',
   'Kurosaki Minamiaoyama':'ChIJZeKfy5qLGGARQQalEwKOSqs',
   'Sumibi Yakiniku Nakahara':'ChIJmVnECGGMGGARtOVsV8yziLo',
@@ -879,6 +899,7 @@ var JA_DIR = {
   'Yasaka Park Hyatt Kyoto':{ name:'八坂（パーク ハイアット 京都 4F）', en:'Yasaka, Park Hyatt Kyoto', addr:'〒605-0826 京都府京都市東山区高台寺桝屋町360', tel:'+81755311234' },
   'Nikunotakumi Miyoshi':{ name:'にくの匠 三芳', en:'Niku no Takumi Miyoshi', addr:'〒605-0074 京都府京都市東山区祇園町南側570-15', tel:'+81755612508' },
   'Mitsui Azabujuban':{ name:'みつい（麻布十番）', en:'Sushi Mitsui', addr:'〒106-0045 東京都港区麻布十番3-10-2 THE CITY 麻布十番 LIBERTA 5F', tel:'+81344003023' },
+  'KURKKU FIELDS':{ name:'クルックフィールズ（KURKKU FIELDS）', en:'KURKKU FIELDS', addr:'〒292-0812 千葉県木更津市矢那2503', tel:'+81438538776' },
   'Ginza Komon':{ name:'銀座 鼓門（こもん）', en:'Ginza Komon', addr:'〒104-0061 東京都中央区銀座7-6-4 GINZA7ビル 9F', tel:'+81359628712' },
   'Tempura Motoyoshi':{ name:'天ぷら 元吉', en:'Tempura Motoyoshi', addr:'〒150-0021 東京都渋谷区恵比寿西2-8-11 Granbell Ebisu IV 3F', tel:'+81364550200' },
   'Kurosaki Minamiaoyama':{ name:'くろ﨑（くろさき）', en:'Kurosaki', addr:'〒107-0062 東京都港区南青山4-16-15 FPG links MINAMIAOYAMA B2F', tel:'+81364554596' },
@@ -1563,8 +1584,8 @@ function renderEmergency(){
 ═══════════════════════════════════════════════════════ */
 var HCIStatement=(function(){
   var BLOBS={
-    guest:'pVAey5iadbf8dFEy1pAzZVmndvPHEufGLT8sLyXrRNOGFCJWdFbWEV6jGJQRSP5bkMdAimFCDMTEfbs1DeP+ZWWDUKwipRrOcjDvp2g+F1CFtzuTpRZtY7JrZx/dd3YDHuI6Ocxug6ROp3XQ9h8hCXA1SOddMNRdykOKOwrHB5aSOHr7sSFrSu6n3UrIKLCuBUUT3GDpZVAypaK2C8SMQuX722tH2zKJyoHm1IFXFVI0vJCwdC3d+Gip5gRh0cTBA2eR6lTXbHdODWz0KXt4Mym0J+DYqNIJntp541yJnpxutG08Ag8qTfKDYxOdxrNeZTP1V4gUcTXRHRRSVBLTyh/Jgkm96twAU1pcfjNqurVz0thrTyaHfuxqSFK1c3Xlxvz5WWls6Y3twYuyJQWnq24PfMVu6+vDQu+dTmqCESRPk07J/sq8jExPiuJoouQhydjIhmDaVUAn5GoBCpVVHsFdRHwyqcXU4rKkdX2elITubcrvo4xKKSKxJIcFTRYkf99mZhAblUFc9/KsSe2dSNrJCXng5L1nrgdRGzTgHjMo1XjQTXDE/ODIbfw2mov6FMmVCHzCEPLPL6FLHsFB9s7xVwVGMWT9JWrpgEOoaMeJjtbcN/lXBmcR7WL6ht1nvPzzcFrZKl1Wz3fiYyVuEZRuolKfoO2zIKaVKXQCPhe4HZVk4usoQM/2Jt8r3gvsqZ+L2HB8qpyBG85tEOewDA9vRPXAPnZjMdyDjlp2TFftiul8r4Iz2mJiS3PZ3hCCM0znaQERk8RXO6pF+ghhlrLb587WZuLPY9JZqVM0A9wLjYhTC1OmEw68c6kHz3wegJI1Pjdv60p5iyZmOgNbBtQiJeZ6n8DBbnREIa8VyD2iQ4FRRSTdLJ283xe/sSr9OPRj1xzF3ViBb+Lk54vApuzprBJLl4nsvoNIrj/NzK0juX5cieTZeAVb8ORcvNx8GOKFaG8UaNzEDijmSFn8FAsnIf7bSY+ZLhUgPMCfY5PW6j9RXymXnYLjhYHACwn6dxgXG0QZpGdmL8HbQ0sUGwHmJ1PcZhgsQNwtntMV+HoIoqyFn9uRlg7zdzHwRkVcXzcPton20AbrY6bcpwZjm8HGIAmTLdwZGWC0EaluSJvsB6EKX83iUiIPs9V2NUJRzKVlTl764aiqc16ocwAn/qQ3CIE96kRcI/AEvYp0hdEG72yeQbk2jw862ADhug/U4MArQudBbrws/IvEEYu5yaoTsVluDOuz5Bv/tpY43q7D9uI8yEPOGpqn4E1/O8+cI6gBvwqarPVPuUSuojANZ0N+VziZegjOlFBpokaQ3aluHxoKBc+HXICwoOFYF7/IqodCZ2//FMIu53JjSx+07mgjllMfiwBGB+fZr4T8COLvvu6BHNJCJ3dmDubhNlkaW5pfF8cJUM4Qvcye0vUKm8UAZ7qAEIWq9w7EuQv/4kgS7Sq+U2ec1CF+F2pYV5FblpZhe8uuT8knCOJO6DtNMmxMxYHm51iwOR6O537EqkQLUD2+PIMqVmQXbVpEUTiLc56rq/ZQgxCGH1XJliUmljuzsxDBo1YfgOUTJvyM5Qy9/8KUV7qvYqBdtI0k8WMQh5R9P7o=',
-    staff:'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'
+    guest:'3uEWB23hM2HomUU/yw8XJgdgdMtfYYA0tVr9RgkHGGvwKWqMoDP976u4GEaz9yExiAu17ck7tGARJbSh9/6q1T43V4bdHGPa0P2w4cXHg8lt5L55NrCA/BGqNg8faq7tIJzuGxnojnSc1Y6XgvNAJH0TJ3lWUzlNFeoKdmYPOS8u0LK8uJvdn3+HzM4LtNVnq4gT+pKotShEt+kaocj0yjwEB+y7oGEh3cQBWLdqt9uFxL9DDqWWIzLcPRE5yvMO34ROvWQ9ZJO673aj/BGTEDgTadqIxwggg1xM1gZK1cC22jFZtEDi0G47LatEcO/PowSWF8KiEe0cuYqfp4CrmRc1F5OsZRmWP5eJltWMD2F+Aibn4AN+xbtpGeX7qDLM3PvTvID8KHL/INoLxj3xOkkW5kg27Q9S6ZgWddtebScLfaTbSp64nrPeZZ2dw4BLupTLxlFDKsWlRijq+GrX2xwDSuFAV0b0uwmCqt+HSb66Hng3vgMZmA2e2W44CMKQsbEwlwcE2sExfVO7YN8y0kAJmiNeCC39kkMlh+CE7gPATlqfs8AaY822BlzfR9JIVqp2mfWppoqUmWtkSVNPIkRVRWAZ31ad0DNF1PK+3S+1dSuOn/Y0mBJrsCpAQyC5/AL2ZLRsDm1LtbhzejLxXiybbO8QAcLDhGnJRu+ZXjmfBkQJYHbY0zhfEY8PsfutGUNAsSo4D/G/KDZXCPMuemkGKLJccVbv5AF9ZceHCnQA94fLxWJ2d0uUIkLylDbbDdEncqurZIl2+KpADuaVw3chbPKWKZjW6fYTGW1Tco/60+V2QylHtqhmueTFP1VQNBW9VEYCBJCVu1xIIqfuJr6ouzHBED0LpgiH9sQ9ZPF4oCsNS6tvO2BDb1vntFj9f81hlWhnAtdIFkdX2oII0pX4WPUArpPa5gKzHyBwQFAfO4jFm7xeRV2qUQkhlekhRm0qtTMHSrYoHbK6NGhweifTZVQE8r6HfXlV4YPIVPgAk+dqvzrh3Hj+L0LsMue3RP2yF54oiDUATUdG3i3YoNdLMwza48ylIGS8Mr20lLudyV62fU7wMpRfkt6p4Y+fu5/e7peBQw6yPEmp4aRDaH3lyQp/jtqUJ0hb1tzSZ0lwBNLTmOqPvALvRBMf8EllEkGiIeneNvyNKplxjlvl4swnyy+jm94eJGoMIfBdeD83dhFKppoTsYr5pHypP5Z6ElKocgYEyrTdK8aqcYCWyw33i5Rm9148hlK5D1rXgUgoJ0ZDRBztcJfeTkInbTLpzPQro0HDKyfgWHdz83D1rbq4MxDYDQoJUrNhS+MStqpJ3vcr37G0D8M3847dbFhXwIEfLILgzErQ8zbA0/ys7PKYj41kmM1VOv2wsfiCGqWHj5LQT9N9mltX794hnm4JrHbdAHcvxrPFXFWcM/sgpayU4E6oCjzLdrC5mqkmrJc8O42f582U2cQnPb0dGTMC1K3Je43EzNVZstllkOtkkw5ow8aR9cKItx1NPQwqZ9e/6+r6YKMD4pUztG/um1/gzs44XLFBikQs2+IqfDyGI10fue2rJ7t6G26h9WJ1EVDKVz+ou8AvtgyelFSw4MlJm+krWbU=',
+    staff:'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'
   };
   var ITER=250000, IDLE_MS=120000, idleTm=null, unlocked=false;
   function el(){return document.getElementById('tab-statement');}
