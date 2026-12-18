@@ -459,7 +459,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v5</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v6</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -551,14 +551,14 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v5',
+  version: 'v6',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
   startDate: '2026-12-21',
   endDate:   '2027-01-04',
   pax: 2,
-  guests: ['Abdullah'],
+  guests: ['Abdullah', 'Noor'],
   contacts: {
     gerhard: { name:'Gerhard', role:'Happy Camper · WhatsApp', tel:'+818069892107', wa:'818069892107' },
     tomoko:  { name:'Tomoko-san', role:'Happy Camper · Tokyo office · main line', tel:'+819061589006', wa:'819061589006' }
@@ -599,20 +599,20 @@ var DAYS = [
 
   { date:'2026-12-21', dayNum:1, weekday:'Monday, 21 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:'Arrival',
     headline:'Welcome to Japan',
-    notes:'An evening arrival at Narita, a greeter at the aircraft, and a car into the city. Nothing else is planned tonight.',
+    notes:'An afternoon arrival at Narita, a greeter at the aircraft, and a car into the city. Nothing else is planned tonight.',
     stops:[
-      { time:'20:00', type:'flight', badge:'Logistics', status:'logistics',
-        title:'Arrive at Narita · 5J 5064', sub:'Cebu Pacific · Cebu T2 14:20 → Narita Terminal 2 20:00',
+      { time:'14:45', type:'flight', badge:'Logistics', status:'logistics',
+        title:'Arrive at Narita · JL 746', sub:'Japan Airlines · Manila 09:40 → Narita Terminal 2 14:45',
         q:'Narita Airport Terminal 2', addr:'Narita Airport Terminal 2, 1-1 Furugome, Narita, Chiba 282-0004',
         links:[['Visit Japan Web · immigration & customs','https://services.digital.go.jp/en/visit-japan-web']],
         notes:'Please have your Visit Japan Web QR codes ready on your phone, as screenshots.' },
-      { time:'20:00', type:'activity', badge:'Confirmed', status:'confirmed',
+      { time:'14:45', type:'activity', badge:'Requested', status:'requested',
         title:'VIP arrival assistance', sub:'English-speaking greeter · Narita Terminal 2 · two guests',
         notes:'Your greeter meets you at the aircraft and walks you through immigration and customs to the arrivals lobby. Airport rules ask guests to collect their own cases from the belt; your greeter helps with a cart. We will share your greeter’s contact here before you fly.' },
-      { time:'~21:00', type:'transport', badge:'Requested', status:'requested',
+      { time:'~15:45', type:'transport', badge:'Requested', status:'requested',
         title:'Private transfer to Janu Tokyo', sub:'Narita → Azabudai Hills · driver details to follow',
         q:'Janu Tokyo', addr:'1-2-2 Azabudai, Minato-ku, Tokyo 106-0041',
-        notes:'Narita lies well outside the city, so expect to reach the hotel late in the evening. If you would like something to eat, Janu’s room service is the easy answer. This is your hotel for six nights, until 27 December.' }
+        notes:'Narita lies well outside the city and the drive can take up to two hours, so expect to reach the hotel in the early evening. This is your hotel for six nights, until 27 December.' }
     ] },
 
   { date:'2026-12-22', dayNum:2, weekday:'Tuesday, 22 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:null, feature:true,
@@ -1556,8 +1556,8 @@ function renderEmergency(){
   var hotels='';hk.forEach(function(k){var ho=HOTELS[k];hotels+=crow('🏨','ci-o',esc(ho.name),esc(ho.area),'tel:'+ho.tel,'cn','📞 Call');});
   var med=crow('🏥','ci-b','St. Luke’s International Hospital','Tokyo · English-speaking · Tsukiji','tel:+81335415151','cb','📞 Call')
     +crow('🏥','ci-b','Japanese Red Cross Kyoto Daiichi Hospital','Kyoto · 24h emergency · Higashiyama','tel:+81755611121','cb','📞 Call');
-  var fl=crow('✈️','ci-o','Arrival · 5J 5064 · Monday 21 December','Cebu T2 14:20 → Narita T2 20:00',gm('Narita Airport Terminal 2'),'cn','📍 Map',true)
-    +crow('✈️','ci-o','Departure · Monday 4 January','Flight to be confirmed · please send us the details','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true);
+  var fl=crow('✈️','ci-o','Arrival · JL 746 · Monday 21 December','Manila 09:40 → Narita T2 14:45',gm('Narita Airport Terminal 2'),'cn','📍 Map',true)
+    +crow('✈️','ci-o','Departure · QR 809 · Monday 4 January','Narita T2 16:55 → Doha 23:40 · QR 1184 to Jeddah',gm('Narita Airport Terminal 2'),'cn','📍 Map',true);
   document.getElementById('tab-emergency').innerHTML=''
     +'<div class="emergency-banner"><h2>Emergency &amp; Contacts</h2><p>Japan has excellent emergency services</p></div>'
     +'<div class="section-label"><span class="sec-num">1</span>Emergency Numbers</div><div class="contact-card">'
