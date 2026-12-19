@@ -462,7 +462,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v10</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v11</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -558,7 +558,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v10',
+  version: 'v11',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -727,7 +727,7 @@ var DAYS = [
     ] },
 
   { date:'2026-12-25', dayNum:5, weekday:'Friday, 25 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:'Christmas Day', feature:true,
-    headline:'Nezu Museum, Seirinkan and a walk through Nakameguro and Daikanyama',
+    headline:'Nezu Museum, Seirinkan, the Imperial Palace and Nakameguro',
     notes:'Christmas Day is an ordinary working day in Japan: shops and museums keep their usual hours.',
     stops:[
       { time:'Morning', type:'activity', badge:'Suggestion', status:'suggested',
@@ -738,9 +738,14 @@ var DAYS = [
       { time:'Lunch', type:'restaurant', badge:'Suggestion', status:'suggested',
         title:'Seirinkan', sub:'Lunch · pizza · Nakameguro',
         q:'Seirinkan', addr:'2-6-4 Kamimeguro, Meguro-ku, Tokyo 153-0051',
-        notes:'Tomoko would go for a marinara or margherita. The toppings are simple, which lets you appreciate just how good Mr Kakinuma’s pizza dough is. There’s no lunch reservation in place, so check the opening hours and dietary options and go early.' },
+        notes:'Tomoko would go for a marinara or margherita. The toppings are simple, which lets you appreciate just how good Mr Kakinuma’s pizza dough is. There’s no lunch reservation in place, so check the opening hours and dietary options and go early: it opens at 11:30, and you should leave by about 12:30 for the Imperial Palace.' },
+      { time:'13:30', type:'activity', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Imperial Palace guided tour', sub:'Please be at Kikyō-mon Gate by 13:00 · about 75 minutes',
+        facts:['2 guests','Tour 13:30','Permit 612132621','Original passports'],
+        q:'Kikyo-mon Gate', addr:'1-1 Chiyoda, Chiyoda-ku, Tokyo 100-8111',
+        notes:'Your tour of the Imperial Palace grounds is confirmed for two, under permit number 612132621 in Abdullah’s name. Please be at Kikyō-mon Gate by 13:00 for the security check, with the permit on your phone and both original passports (photocopies are not accepted). The tour is free and mostly on foot, past the Fujimi keep and the Nijūbashi bridges; none of the buildings are entered.' },
       { time:'Afternoon', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Nakameguro and Daikanyama', sub:'For a neighbourhood walk',
+        title:'Nakameguro and Daikanyama', sub:'After the palace · for a neighbourhood walk',
         q:'DAIKANYAMA T-SITE', addr:'16-15 Sarugakucho, Shibuya-ku, Tokyo 150-0033',
         notes:'Follow the Meguro River, then head up to Daikanyama to browse small shops and the art and architecture books at Tsutaya Books.' },
       { time:'Option', type:'activity', badge:'Suggestion', status:'suggested',
@@ -1059,7 +1064,8 @@ var PLACE_IDS = {
   'Kyoto City KYOCERA Museum of Art':'ChIJU6AVkuYIAWARWKx8NeUp25E',
   'Edo-Tokyo Museum':'ChIJOWXu4TSJGGAR07vEEi8fZAw',
   'TOKYO NODE':'ChIJNajsk7aLGGARVBysckm3wxs',
-  'Nijubashi Bridge':'ChIJz0U-RQGLGGARMmz2NOaqNxQ'
+  'Nijubashi Bridge':'ChIJz0U-RQGLGGARMmz2NOaqNxQ',
+  'Kikyo-mon Gate':'ChIJmdef7AmMGGARhKjmuJGUSNs'
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -1499,7 +1505,7 @@ var WISHLIST = {
   planning:[
     { name:'Ski day at GALA Yuzawa', note:'2 January, with 3 January as backup · please send height, weight, shoe size and ski level for each of you', q:'GALA Yuzawa Snow Resort' },
     { name:'Dinners on 28 December and 1–3 January', note:'Ideas to follow · many restaurants close for New Year' },
-    { name:'Imperial Palace and historic Tokyo', note:'Not yet planned · we can fit in a walk around the palace grounds' }
+    { name:'Imperial Palace', note:'Guided tour of the palace grounds booked for 25 December at 13:30' }
   ],
   prefs:[
     ['🍣','Exceptional, hard-to-book counters','Eight dinners secured from 22 to 30 December, from Harutaka and Kurosaki to Miyoshi’s wagyu kaiseki.'],
