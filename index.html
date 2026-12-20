@@ -462,7 +462,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v14</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v15</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -558,7 +558,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v14',
+  version: 'v15',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -729,34 +729,22 @@ var DAYS = [
     ] },
 
   { date:'2026-12-25', dayNum:5, weekday:'Friday, 25 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:'Christmas Day', feature:true,
-    headline:'Nezu Museum, Seirinkan, the Imperial Palace and Nakameguro',
+    headline:'Nezu Museum and the Imperial Palace',
     notes:'Christmas Day is an ordinary working day in Japan: shops and museums keep their usual hours.',
     stops:[
       { time:'Morning', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Nezu Museum', sub:'Carved lacquer and the garden',
         q:'Nezu Museum', addr:'6-5-1 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
         links:[['Nezu Museum exhibition','https://www.nezu-muse.or.jp/jp/exhibitions/view-122.html']],
-        notes:'See the carved lacquer exhibition, then explore the garden behind the museum. It’s remarkably quiet for somewhere just off a busy avenue. The museum closes for the holidays from 26 December, so Tomoko would prioritise it today.' },
-      { time:'Lunch', type:'restaurant', badge:'Suggestion', status:'suggested',
-        title:'Seirinkan', sub:'Lunch · pizza · Nakameguro',
-        q:'Seirinkan', addr:'2-6-4 Kamimeguro, Meguro-ku, Tokyo 153-0051',
-        notes:'Tomoko would go for a marinara or margherita. The toppings are simple, which lets you appreciate just how good Mr Kakinuma’s pizza dough is. There’s no lunch reservation in place, so check the opening hours and dietary options and go early: it opens at 11:30, and you should leave by about 12:30 for the Imperial Palace.' },
+        notes:'See the carved lacquer exhibition, then explore the garden behind the museum. It’s remarkably quiet for somewhere just off a busy avenue. The museum closes for the holidays from 26 December, so Tomoko would prioritise it today. Have a light lunch nearby, then take a taxi to the palace, about 20 minutes away.' },
       { time:'13:30', type:'activity', badge:'Confirmed', status:'confirmed', featured:true,
         title:'Imperial Palace guided tour', sub:'Please be at Kikyō-mon Gate by 13:00 · about 75 minutes',
         facts:['2 guests','Tour 13:30','Permit 612132621','Original passports'],
         q:'Kikyo-mon Gate', addr:'1-1 Chiyoda, Chiyoda-ku, Tokyo 100-8111',
-        notes:'Your tour of the Imperial Palace grounds is confirmed for two, under permit number 612132621 in Abdullah’s name. Please be at Kikyō-mon Gate by 13:00 for the security check, with the permit on your phone and both original passports (photocopies are not accepted). The tour is free and mostly on foot, past the Fujimi keep and the Nijūbashi bridges; none of the buildings are entered.' },
-      { time:'Afternoon', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Nakameguro and Daikanyama', sub:'After the palace · for a neighbourhood walk',
-        q:'DAIKANYAMA T-SITE', addr:'16-15 Sarugakucho, Shibuya-ku, Tokyo 150-0033',
-        notes:'Follow the Meguro River, then head up to Daikanyama to browse small shops and the art and architecture books at Tsutaya Books.' },
-      { time:'Option', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Akira Nagasawa at T-Gallery', sub:'For another art stop · advance registration',
-        links:[['T-Gallery exhibition','https://store.tsite.jp/daikanyama/event/t-site/58523-1808281206.html']],
-        notes:'Visit the Akira Nagasawa exhibition at the neighbouring T-Gallery. It’s an easy way to see some contemporary Japanese painting while you’re in the area. Advance registration is required.' },
-      { time:'Option', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Shibuya', sub:'For a livelier end to the afternoon',
-        notes:'Continue to Shibuya to see Hachikō and walk across the famous Scramble Crossing. You can just as easily save Shibuya for another day.' },
+        notes:'Your tour of the Imperial Palace grounds is confirmed for Abdullah and Noor, permit number 612132621. Please be at Kikyō-mon Gate by 13:00 for the security check, with the permit on your phone and both original passports (photocopies are not accepted). The tour is free and mostly on foot, past the Fujimi keep and the Nijūbashi bridges; none of the buildings are entered.' },
+      { time:'Afternoon', type:'activity', badge:'Flexible', status:'suggested',
+        title:'A flexible afternoon', sub:'Close to the palace · nothing booked',
+        notes:'After the tour, take your time. Walk out past the Nijūbashi bridges and across the palace plaza to Marunouchi, where the free rooftop garden of KITTE looks straight down on the red-brick Tokyo Station. Or simply head back to the hotel to rest before dinner at Kurosaki. The East Gardens of the palace are closed on Fridays.' },
       { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Kurosaki', sub:'Dinner · Sushi omakase · Minami-Aoyama',
         facts:['Sushi omakase','2 covers','20:30'],
@@ -908,26 +896,27 @@ var DAYS = [
     ] },
 
   { date:'2026-12-31', dayNum:11, weekday:'Thursday, 31 December', cities:['Tokyo'], hotel:'ny', people:[], occasion:'New Year’s Eve', feature:true,
-    headline:'New Year’s Eve: time at your hotel or an afternoon of art',
+    headline:'New Year’s Eve: an afternoon of art and dinner at Seirinkan',
     notes:'Take the morning slowly at the hotel and have a light lunch nearby.',
     stops:[
-      { time:'Dusk', type:'activity', badge:'Suggestion', status:'suggested',
-        title:'Nijūbashi Bridge illuminated', sub:'If you feel like a short outing around dusk',
-        q:'Nijubashi Bridge', addr:'1-1 Chiyoda, Chiyoda-ku, Tokyo 100-0001',
-        links:[['Imperial Palace light-up','https://www.kunaicho.go.jp/info/koho/light-upr081216.html']],
-        notes:'The Imperial Palace’s Nijūbashi Bridge is illuminated for the New Year.' },
       { time:'Afternoon', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Mori Art Museum · Mariko Mori', sub:'If you’re in the mood for art · Roppongi Hills, 53rd floor',
         q:'Mori Art Museum', addr:'Roppongi Hills Mori Tower 53F, 6-10-1 Roppongi, Minato-ku, Tokyo 106-6150',
         links:[['New Year opening','https://www.mori.art.museum/jp/news/2026/12/9192/']],
         notes:'Mariko Mori’s All That Shines. This would be Tomoko’s pick for you, Noor, if you’d like to spend time with contemporary installations that use light and space. The museum is open over the New Year holidays. If it’s clear, you could visit Tokyo City View in the same tower. You can also save Roppongi for 1–3 January.' },
-      { time:'18:00', type:'restaurant', badge:'Requested', status:'requested', featured:true,
-        title:'New Year’s Eve gala dinner', sub:'At your hotel · six courses · smart casual',
-        facts:['Six courses','2 covers','18:00–21:00'],
-        notes:'Tomoko-san is securing your two seats. Six courses, last order 21:00. The menu includes a glass of champagne, and we will ask for a non-alcoholic pairing instead. ¥100,000 per person, paid by you directly to the hotel. Cancellation: 50% from 7 days before, 80% from 3 days, 100% on the day.' },
+      { time:'17:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Seirinkan', sub:'Dinner · Neapolitan pizza · Nakameguro',
+        facts:['Neapolitan pizza','2 covers','17:00'],
+        q:'Seirinkan', addr:'2-6-4 Kamimeguro, Meguro-ku, Tokyo 153-0051',
+        notes:'Your table at Seirinkan (聖林館) in Nakameguro is confirmed for Abdullah and Noor at 17:00. Tomoko would go for a marinara or margherita: the toppings are simple, with no pork, which lets you appreciate just how good Mr Kakinuma’s pizza dough is. An early dinner leaves the rest of New Year’s Eve free. Use the Taxi button to show the driver the address in Japanese.' },
+      { time:'Evening', type:'activity', badge:'Suggestion', status:'suggested',
+        title:'Nijūbashi Bridge illuminated', sub:'If you feel like a short outing after dinner',
+        q:'Nijubashi Bridge', addr:'1-1 Chiyoda, Chiyoda-ku, Tokyo 100-0001',
+        links:[['Imperial Palace light-up','https://www.kunaicho.go.jp/info/koho/light-upr081216.html']],
+        notes:'The Imperial Palace’s Nijūbashi Bridge is illuminated for the New Year.' },
       { time:'21:30', type:'activity', badge:'Requested', status:'requested',
         title:'Countdown party', sub:'At the hotel lounge · 21:30–00:30',
-        notes:'A relaxed evening without changing hotels: see in 2027 with a caviar set, a geisha performance and a DJ; food last order 23:00. A bottle of champagne per two is included, and we will ask for non-alcoholic drinks instead. ¥65,000 per person, paid by you directly to the hotel, with the same cancellation terms as the dinner.' }
+        notes:'Requested, not yet confirmed. See in 2027 at your hotel with a caviar set, a geisha performance and a DJ; food last order 23:00. A bottle of champagne per two is included, and we will ask for non-alcoholic drinks instead. ¥65,000 per person, paid by you directly to the hotel. Cancellation: 50% from 7 days before, 80% from 3 days, 100% on the day.' }
     ] },
 
   { date:'2027-01-01', dayNum:12, weekday:'Friday, 1 January', cities:['Tokyo'], hotel:'ny', people:[], occasion:'New Year’s Day',
@@ -1064,6 +1053,7 @@ var PLACE_IDS = {
   'National Museum of Western Art':'ChIJf8xB-pyOGGARizzhlNTcI7s',
   'Ueno Royal Museum':'ChIJtYQV2p2OGGARqWfaLw8JTA0',
   'Seirinkan':'ChIJOYXFVUiLGGAR0EzSRWY_hDw',
+  'IL GARAGE Kyoto':'ChIJNfHrQUYJAWARPWwA2OX1Z8w',
   'The National Art Center Tokyo':'ChIJP-vO9nuLGGARGJ2q8uryJUA',
   'Sumida Hokusai Museum':'ChIJgRjTtzOJGGARqoKBtB8BAno',
   'Kyoto City KYOCERA Museum of Art':'ChIJU6AVkuYIAWARWKx8NeUp25E',
@@ -1083,6 +1073,8 @@ var JA_DIR = {
   'Ginza Harutaka':{ name:'青空（はるたか）', en:'Harutaka', addr:'〒104-0061 東京都中央区銀座8-3-1 6F', tel:'+81335731144' },
   'Yasaka Park Hyatt Kyoto':{ name:'八坂（パーク ハイアット 京都 4F）', en:'Yasaka, Park Hyatt Kyoto', addr:'〒605-0826 京都府京都市東山区高台寺桝屋町360', tel:'+81755311234' },
   'Nikunotakumi Miyoshi':{ name:'にくの匠 三芳', en:'Niku no Takumi Miyoshi', addr:'〒605-0074 京都府京都市東山区祇園町南側570-15', tel:'+81755612508' },
+  'Seirinkan':{ name:'聖林館（せいりんかん）', en:'Seirinkan', addr:'〒153-0051 東京都目黒区上目黒2-6-4', tel:'+81337145160' },
+  'IL GARAGE Kyoto':{ name:'IL GARAGE（イル・ガラージュ）', en:'IL GARAGE', addr:'〒604-8118 京都府京都市中京区道祐町147 2F', tel:'+81752850936' },
   'Mitsui Azabujuban':{ name:'みつい（麻布十番）', en:'Sushi Mitsui', addr:'〒106-0045 東京都港区麻布十番3-10-2 THE CITY 麻布十番 LIBERTA 5F', tel:'+81344003023' },
   'KURKKU FIELDS':{ name:'クルックフィールズ（KURKKU FIELDS）', en:'KURKKU FIELDS', addr:'〒292-0812 千葉県木更津市矢那2503', tel:'+81438538776' },
   'Ginza Komon':{ name:'銀座 鼓門（こもん）', en:'Ginza Komon', addr:'〒104-0061 東京都中央区銀座7-6-4 GINZA7ビル 9F', tel:'+81359628712' },
@@ -1409,7 +1401,7 @@ function routeSummary(){
 function renderItinerary(){
   var today=isoToday();
   var nights=DAYS.filter(function(d){return !!d.hotel;}).length;
-  var chips=['👥 Two guests','🍣 Eight tables confirmed','🎄 Christmas in Tokyo','🎍 New Year in Japan'];
+  var chips=['👥 Two guests','🍣 Ten tables confirmed','🎄 Christmas in Tokyo','🎍 New Year in Japan'];
   var h='<div class="trip-banner">'
     +'<div class="trip-banner-kana">A Private Journey · Happy Camper</div>'
     +'<h2>'+esc(CONFIG.tripTitle)+'</h2>'
@@ -1504,12 +1496,12 @@ function renderDiet(){
 /* ══════════════ WISH LIST (canvas Wish List tab · 19 Dec 2026) ══════════════ */
 var WISHLIST = {
   requested:[
-    { name:'New Year’s Eve at your hotel', note:'Gala dinner and countdown on 31 December · two seats being secured' },
+    { name:'Countdown party at your hotel', note:'31 December, 21:30–00:30 · requested' },
     { name:'Car and driver, 24 December', note:'Eight hours, for KURKKU FIELDS' }
   ],
   planning:[
     { name:'Ski day at GALA Yuzawa', note:'2 January, with 3 January as backup · please send height, weight, shoe size and ski level for each of you', q:'GALA Yuzawa Snow Resort' },
-    { name:'Dinners on 28 December and 1–3 January', note:'Ideas to follow · many restaurants close for New Year' },
+    { name:'Dinners on 1–3 January', note:'Ideas to follow · many restaurants close for New Year' },
     { name:'Imperial Palace', note:'Guided tour of the palace grounds booked for 25 December at 13:30' }
   ],
   prefs:[
