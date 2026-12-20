@@ -462,7 +462,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v12</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v13</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -558,7 +558,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v12',
+  version: 'v13',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -831,8 +831,8 @@ var DAYS = [
     ] },
 
   { date:'2026-12-28', dayNum:8, weekday:'Monday, 28 December', cities:['Kyoto'], hotel:'capella', people:[], occasion:null,
-    headline:'Fushimi Inari, Kiyomizu-dera, Higashiyama and Gion',
-    notes:'An evening at leisure: have a light dinner nearby or spend a quiet evening at the hotel.',
+    headline:'Fushimi Inari, Kiyomizu-dera, Gion and dinner at IL GARAGE',
+    notes:'An early dinner at IL GARAGE, so the evening stays relaxed after a full day of walking.',
     stops:[
       { time:'Morning', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Fushimi Inari and Kiyomizu-dera', sub:'Torii gates, the wooden terrace and the old lanes',
@@ -847,9 +847,12 @@ var DAYS = [
         title:'Gion Shirakawa', sub:'For a slower afternoon',
         q:'Shirakawa Canal', addr:'Shirakawa-suji, Higashiyama-ku, Kyoto 605-0087',
         notes:'Stroll through Gion Shirakawa, past traditional wooden townhouses along the canal, and stop for tea. After a morning of shrines and temples, simply enjoying the neighbourhood is enough. Kennin-ji, with its Twin Dragons across the ceiling of the Dharma Hall and a reproduction of Wind God and Thunder God, usually closes for the year-end from today; we will check whether it is open for you.' },
-      { time:'Evening', type:'restaurant', badge:'Open', status:'pending',
-        title:'Evening at leisure', sub:'A light dinner nearby, or a quiet evening at the hotel',
-        notes:'Many restaurants close on Mondays and for year-end. We will suggest options if you would like them.' }
+      { time:'18:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'IL GARAGE', sub:'Dinner · Seasonal omakase · Sanjō, Nakagyō',
+        facts:['Omakase','2 covers','18:00'],
+        q:'IL GARAGE Kyoto', addr:'2F, 147 Dōyū-chō, Sakaimachi-dōri Sanjō-sagaru, Nakagyō-ku, Kyoto 604-8118',
+        notes:'An omakase course built around Japanese seasonal ingredients, in a small second-floor dining room near Sanjō, a short taxi ride from Capella. The restaurant is up a flight of stairs, with no lift.',
+        alert:NOSCENT }
     ] },
 
   { date:'2026-12-29', dayNum:9, weekday:'Tuesday, 29 December', cities:['Kyoto'], hotel:'capella', people:[], occasion:null, feature:true,
