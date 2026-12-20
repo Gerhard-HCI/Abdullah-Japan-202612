@@ -462,7 +462,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v11</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v12</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -558,7 +558,7 @@
            CANVAS · Confirmation tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v11',
+  version: 'v12',
   vjw: 'https://services.digital.go.jp/en/visit-japan-web',
   tripTitle: 'Tokyo & Kyoto in Winter',
   client: 'Abdullah Al Dabbagh',
@@ -573,6 +573,7 @@ var CONFIG = {
   /* Key people — header chips and day pills (guides, drivers), not restaurants. Add guides and drivers here once assigned. */
   people: {
     tomoko:  { display:'Tomoko-san', chip:'🌿 Tomoko-san · Tokyo', role:'Your guide on 22 and 23 December · Happy Camper', icon:'🌿', tel:'+819061589006', wa:'819061589006' },
+    taniguchi: { display:'Taniguchi Koushi', role:'Your driver from Narita · Toyota Alphard · 葛飾310あ3909', icon:'🚐', tel:'+818094291534' },
     gerhard: { display:'Gerhard', chip:'💬 Gerhard · WhatsApp', role:'Happy Camper · WhatsApp', icon:'💬', tel:'+818069892107', wa:'818069892107' }
   },
   /* FX defaults (offline). JPY per 1 unit. USD from planning canvas (0.00617755). */
@@ -605,7 +606,7 @@ var GRILL = 'Charcoal grill: wear something you won’t mind smelling of the gri
 /* Each day: cities (badges + weather), hotel key (null = departure), people keys, stops chronological */
 var DAYS = [
 
-  { date:'2026-12-21', dayNum:1, weekday:'Monday, 21 December', cities:['Tokyo'], hotel:'janu', people:[], occasion:'Arrival',
+  { date:'2026-12-21', dayNum:1, weekday:'Monday, 21 December', cities:['Tokyo'], hotel:'janu', people:['taniguchi'], occasion:'Arrival',
     headline:'Arrival and an easy evening in Azabudai Hills, or a first look at Tokyo Tower',
     notes:'With your revised flight, you’re expected to arrive in Japan around 15:00 and reach Janu around 17:00.',
     stops:[
@@ -615,9 +616,10 @@ var DAYS = [
         links:[['Visit Japan Web · immigration & customs','https://services.digital.go.jp/en/visit-japan-web']],
         notes:'Please have your Visit Japan Web QR codes ready on your phone, as screenshots. Your greeter at the airport is arranged by your own office.' },
       { time:'~15:30', type:'transport', badge:'Confirmed', status:'confirmed',
-        title:'Private transfer to Janu Tokyo', sub:'Toyota Alphard · Narita → Azabudai Hills',
+        title:'Private transfer to Janu Tokyo', sub:'Driver Taniguchi Koushi · Toyota Alphard · Narita → Azabudai Hills',
+        facts:['Driver Taniguchi Koushi','080 9429 1534','Plate 葛飾310あ3909'],
         q:'Janu Tokyo', addr:'1-2-2 Azabudai, Minato-ku, Tokyo 106-0041',
-        notes:'Your driver is on standby from 15:30 and follows your flight, so a late landing is no problem. We will share the driver’s name, number plate and mobile here. Janu Tokyo is your hotel for six nights, until 27 December.' },
+        notes:'Your driver is Mr Taniguchi Koushi, in a Toyota Alphard with the number plate 葛飾310あ3909; his mobile is 080 9429 1534 (+81 80 9429 1534 from a foreign phone). He is on standby from 15:30 and follows your flight, so a late landing is no problem. Janu Tokyo is your hotel for six nights, until 27 December.' },
       { time:'Evening', type:'activity', badge:'Suggestion', status:'suggested',
         title:'Azabudai Hills', sub:'A first taste of Tokyo just outside your hotel',
         q:'Azabudai Hills', addr:'1-3-1 Azabudai, Minato-ku, Tokyo 106-0041',
